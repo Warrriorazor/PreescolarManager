@@ -1,0 +1,655 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0 0% 100%);
+  --foreground: hsl(213 31% 16%);
+  --card: hsl(210 11% 97%);
+  --card-foreground: hsl(213 31% 16%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(213 31% 16%);
+  --primary: hsl(272 40% 55%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(199 56% 59%);
+  --secondary-foreground: hsl(0 0% 100%);
+  --muted: hsl(210 11% 92%);
+  --muted-foreground: hsl(213 31% 16%);
+  --accent: hsl(28 84% 64%);
+  --accent-foreground: hsl(0 0% 100%);
+  --destructive: hsl(0 84% 60%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(210 11% 90%);
+  --input: hsl(210 11% 96%);
+  --ring: hsl(272 40% 55%);
+  --chart-1: hsl(272 40% 55%);
+  --chart-2: hsl(199 56% 59%);
+  --chart-3: hsl(28 84% 64%);
+  --chart-4: hsl(128 64% 78%);
+  --chart-5: hsl(50 100% 60%);
+  --sidebar: hsl(210 11% 97%);
+  --sidebar-foreground: hsl(213 31% 16%);
+  --sidebar-primary: hsl(272 40% 55%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(210 11% 92%);
+  --sidebar-accent-foreground: hsl(272 40% 55%);
+  --sidebar-border: hsl(210 11% 87%);
+  --sidebar-ring: hsl(272 40% 55%);
+  --success: hsl(128 64% 78%);
+  --success-foreground: hsl(125 60% 25%);
+  --warning: hsl(50 100% 60%);
+  --warning-foreground: hsl(45 100% 20%);
+  --surface: hsl(210 11% 97%);
+  --text: hsl(213 31% 16%);
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --font-serif: Georgia, 'Times New Roman', serif;
+  --font-mono: 'SF Mono', Consolas, 'Liberation Mono', Menlo, monospace;
+  --radius: 0.875rem;
+  --shadow-2xs: 0px 1px 2px 0px hsl(0 0% 0% / 0.05);
+  --shadow-xs: 0px 1px 2px 0px hsl(0 0% 0% / 0.05);
+  --shadow-sm: 0px 1px 2px 0px hsl(0 0% 0% / 0.05), 0px 1px 3px 0px hsl(0 0% 0% / 0.1);
+  --shadow: 0px 1px 3px 0px hsl(0 0% 0% / 0.1), 0px 1px 2px 0px hsl(0 0% 0% / 0.06);
+  --shadow-md: 0px 4px 6px -1px hsl(0 0% 0% / 0.1), 0px 2px 4px -1px hsl(0 0% 0% / 0.06);
+  --shadow-lg: 0px 10px 15px -3px hsl(0 0% 0% / 0.1), 0px 4px 6px -2px hsl(0 0% 0% / 0.05);
+  --shadow-xl: 0px 20px 25px -5px hsl(0 0% 0% / 0.1), 0px 10px 10px -5px hsl(0 0% 0% / 0.04);
+  --shadow-2xl: 0px 25px 50px -12px hsl(0 0% 0% / 0.25);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+}
+
+.dark {
+  --background: hsl(213 31% 16%);
+  --foreground: hsl(0 0% 95%);
+  --card: hsl(213 31% 12%);
+  --card-foreground: hsl(0 0% 95%);
+  --popover: hsl(213 31% 16%);
+  --popover-foreground: hsl(0 0% 95%);
+  --primary: hsl(272 40% 55%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(199 56% 59%);
+  --secondary-foreground: hsl(0 0% 100%);
+  --muted: hsl(213 31% 20%);
+  --muted-foreground: hsl(0 0% 70%);
+  --accent: hsl(28 84% 64%);
+  --accent-foreground: hsl(0 0% 100%);
+  --destructive: hsl(0 84% 60%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(213 31% 25%);
+  --input: hsl(213 31% 22%);
+  --ring: hsl(272 40% 55%);
+  --chart-1: hsl(272 40% 55%);
+  --chart-2: hsl(199 56% 59%);
+  --chart-3: hsl(28 84% 64%);
+  --chart-4: hsl(128 64% 78%);
+  --chart-5: hsl(50 100% 60%);
+  --sidebar: hsl(213 31% 12%);
+  --sidebar-foreground: hsl(0 0% 95%);
+  --sidebar-primary: hsl(272 40% 55%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(213 31% 20%);
+  --sidebar-accent-foreground: hsl(272 40% 55%);
+  --sidebar-border: hsl(213 31% 25%);
+  --sidebar-ring: hsl(272 40% 55%);
+  --success: hsl(128 64% 78%);
+  --success-foreground: hsl(125 60% 25%);
+  --warning: hsl(50 100% 60%);
+  --warning-foreground: hsl(45 100% 20%);
+  --surface: hsl(213 31% 12%);
+  --text: hsl(0 0% 95%);
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --font-serif: Georgia, 'Times New Roman', serif;
+  --font-mono: 'SF Mono', Consolas, 'Liberation Mono', Menlo, monospace;
+  --radius: 0.875rem;
+  --shadow-2xs: 0px 1px 2px 0px hsl(0 0% 0% / 0.15);
+  --shadow-xs: 0px 1px 2px 0px hsl(0 0% 0% / 0.15);
+  --shadow-sm: 0px 1px 2px 0px hsl(0 0% 0% / 0.15), 0px 1px 3px 0px hsl(0 0% 0% / 0.25);
+  --shadow: 0px 1px 3px 0px hsl(0 0% 0% / 0.25), 0px 1px 2px 0px hsl(0 0% 0% / 0.15);
+  --shadow-md: 0px 4px 6px -1px hsl(0 0% 0% / 0.25), 0px 2px 4px -1px hsl(0 0% 0% / 0.15);
+  --shadow-lg: 0px 10px 15px -3px hsl(0 0% 0% / 0.25), 0px 4px 6px -2px hsl(0 0% 0% / 0.15);
+  --shadow-xl: 0px 20px 25px -5px hsl(0 0% 0% / 0.25), 0px 10px 10px -5px hsl(0 0% 0% / 0.1);
+  --shadow-2xl: 0px 25px 50px -12px hsl(0 0% 0% / 0.5);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    font-family: var(--font-sans);
+  }
+  
+  /* Typography improvements */
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-text;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  
+  /* Custom scrollbar styling for webkit browsers */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-surface;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-md;
+    transition: background-color 0.2s ease;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-accent;
+  }
+  
+  /* Focus states for better accessibility */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-background;
+  }
+  
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    @apply outline-none ring-2 ring-primary ring-offset-2;
+  }
+}
+
+@layer components {
+  /* Preschool-specific component styles with soft pastel colors */
+  .preschool-gradient {
+    background: linear-gradient(135deg, 
+      hsl(272 40% 55% / 0.08) 0%, 
+      hsl(199 56% 59% / 0.08) 35%, 
+      hsl(28 84% 64% / 0.08) 70%, 
+      hsl(128 64% 78% / 0.08) 100%
+    );
+  }
+  
+  .preschool-card {
+    @apply bg-white border border-gray-100 rounded-xl shadow-sm;
+    background: linear-gradient(135deg, 
+      hsl(0 0% 100% / 0.9) 0%, 
+      hsl(210 11% 99% / 0.9) 100%
+    );
+    backdrop-filter: blur(10px);
+  }
+  
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+  }
+  
+  /* Level-specific badge styles matching the design colors */
+  .level-badge-maternal-a {
+    @apply bg-primary bg-opacity-20 text-purple-800 border-purple-200;
+  }
+  
+  .level-badge-maternal-b {
+    @apply bg-secondary bg-opacity-20 text-blue-800 border-blue-200;
+  }
+  
+  .level-badge-preschool-i {
+    @apply bg-accent bg-opacity-20 text-orange-800 border-orange-200;
+  }
+  
+  .level-badge-preschool-ii {
+    @apply bg-success bg-opacity-20 text-green-800 border-green-200;
+  }
+  
+  .level-badge-preschool-iii {
+    @apply bg-warning bg-opacity-20 text-yellow-800 border-yellow-200;
+  }
+  
+  /* Evaluation level styles with appropriate colors */
+  .evaluation-excellent {
+    @apply bg-green-100 text-green-800 border-green-200;
+  }
+  
+  .evaluation-satisfactory {
+    @apply bg-blue-100 text-blue-800 border-blue-200;
+  }
+  
+  .evaluation-needs-improvement {
+    @apply bg-yellow-100 text-yellow-800 border-yellow-200;
+  }
+  
+  .evaluation-requires-support {
+    @apply bg-red-100 text-red-800 border-red-200;
+  }
+  
+  /* Navigation enhancements */
+  .nav-item {
+    @apply flex items-center space-x-3 p-3 rounded-lg transition-all duration-200;
+  }
+  
+  .nav-item:hover {
+    @apply bg-gray-100 transform translate-x-1;
+  }
+  
+  .nav-item.active {
+    @apply bg-primary text-white shadow-md;
+  }
+  
+  /* Button enhancements */
+  .btn-primary {
+    @apply bg-primary hover:bg-purple-700 text-white shadow-sm;
+    transition: all 0.2s ease;
+  }
+  
+  .btn-primary:hover {
+    @apply shadow-md transform -translate-y-0.5;
+  }
+  
+  .btn-secondary {
+    @apply bg-secondary hover:bg-blue-600 text-white shadow-sm;
+    transition: all 0.2s ease;
+  }
+  
+  .btn-accent {
+    @apply bg-accent hover:bg-orange-500 text-white shadow-sm;
+    transition: all 0.2s ease;
+  }
+  
+  /* Stats card enhancements */
+  .stats-card {
+    @apply bg-white p-6 rounded-xl shadow-sm border border-gray-100;
+    background: linear-gradient(135deg, 
+      hsl(0 0% 100% / 0.95) 0%, 
+      hsl(210 11% 98% / 0.95) 100%
+    );
+  }
+  
+  .stats-icon {
+    @apply w-12 h-12 rounded-lg flex items-center justify-center;
+  }
+  
+  /* Form enhancements */
+  .form-input {
+    @apply border border-gray-200 rounded-lg px-3 py-2 focus:ring-2 focus:ring-primary focus:border-transparent;
+    transition: all 0.2s ease;
+  }
+  
+  .form-select {
+    @apply border border-gray-200 rounded-lg px-3 py-2 focus:ring-2 focus:ring-primary focus:border-transparent;
+    transition: all 0.2s ease;
+  }
+  
+  .form-textarea {
+    @apply border border-gray-200 rounded-lg px-3 py-2 focus:ring-2 focus:ring-primary focus:border-transparent resize-none;
+    transition: all 0.2s ease;
+  }
+}
+
+@layer utilities {
+  /* Text utilities for better typography */
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .font-inter {
+    font-family: 'Inter', sans-serif;
+  }
+  
+  /* Animation utilities */
+  .animate-fade-in {
+    animation: fadeIn 0.4s ease-in-out;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.4s ease-out;
+  }
+  
+  .animate-scale-in {
+    animation: scaleIn 0.3s ease-out;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(15px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(25px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  
+  /* Spacing utilities */
+  .space-content {
+    @apply space-y-6;
+  }
+  
+  .space-form {
+    @apply space-y-4;
+  }
+  
+  /* Color utilities for the preschool theme */
+  .bg-gradient-preschool {
+    background: linear-gradient(135deg, 
+      hsl(272 40% 55% / 0.1) 0%, 
+      hsl(199 56% 59% / 0.1) 25%, 
+      hsl(28 84% 64% / 0.1) 50%, 
+      hsl(128 64% 78% / 0.1) 75%, 
+      hsl(50 100% 60% / 0.1) 100%
+    );
+  }
+  
+  .text-primary-soft {
+    color: hsl(272 40% 65%);
+  }
+  
+  .text-secondary-soft {
+    color: hsl(199 56% 65%);
+  }
+  
+  .text-accent-soft {
+    color: hsl(28 84% 70%);
+  }
+  
+  .bg-primary-soft {
+    background-color: hsl(272 40% 55% / 0.1);
+  }
+  
+  .bg-secondary-soft {
+    background-color: hsl(199 56% 59% / 0.1);
+  }
+  
+  .bg-accent-soft {
+    background-color: hsl(28 84% 64% / 0.1);
+  }
+  
+  /* Shadow utilities */
+  .shadow-soft {
+    box-shadow: 0 4px 20px 0 hsl(0 0% 0% / 0.05);
+  }
+  
+  .shadow-float {
+    box-shadow: 0 8px 30px 0 hsl(0 0% 0% / 0.08);
+  }
+}
+
+/* Print styles for academic reports */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  .print-break-after {
+    page-break-after: always;
+  }
+  
+  .print-break-before {
+    page-break-before: always;
+  }
+  
+  body {
+    @apply text-black bg-white;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  .print-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    @apply bg-white border-b border-gray-300 p-6;
+    z-index: 1000;
+  }
+  
+  .print-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 50px;
+    @apply bg-white border-t border-gray-300 p-3 text-center text-sm text-gray-600;
+    z-index: 1000;
+  }
+  
+  .print-content {
+    margin-top: 100px;
+    margin-bottom: 70px;
+    padding: 0 20px;
+  }
+  
+  /* Ensure proper colors in print */
+  .bg-primary { background-color: #8B5FBF !important; }
+  .bg-secondary { background-color: #5FB3D4 !important; }
+  .bg-accent { background-color: #F4A261 !important; }
+  .bg-success { background-color: #A8E6A3 !important; }
+  .bg-warning { background-color: #FFD93D !important; }
+  
+  .text-primary { color: #8B5FBF !important; }
+  .text-secondary { color: #5FB3D4 !important; }
+  .text-accent { color: #F4A261 !important; }
+  .text-success { color: #A8E6A3 !important; }
+  .text-warning { color: #FFD93D !important; }
+}
+
+/* Responsive design helpers for mobile-first approach */
+@media (max-width: 640px) {
+  .mobile-stack > * {
+    width: 100% !important;
+    margin-bottom: 1rem;
+  }
+  
+  .mobile-hide {
+    display: none !important;
+  }
+  
+  .stats-card {
+    @apply p-4;
+  }
+  
+  .nav-item {
+    @apply p-2;
+  }
+  
+  .preschool-card {
+    @apply mx-2;
+  }
+}
+
+@media (max-width: 768px) {
+  .tablet-stack > * {
+    width: 100% !important;
+    margin-bottom: 0.75rem;
+  }
+  
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+  
+  .sidebar.open {
+    transform: translateX(0);
+  }
+}
+
+/* High contrast mode support for accessibility */
+@media (prefers-contrast: high) {
+  :root {
+    --primary: hsl(272 60% 45%);
+    --secondary: hsl(199 70% 45%);
+    --accent: hsl(28 90% 55%);
+    --border: hsl(0 0% 40%);
+    --text: hsl(0 0% 0%);
+  }
+  
+  .dark {
+    --primary: hsl(272 60% 70%);
+    --secondary: hsl(199 70% 70%);
+    --accent: hsl(28 90% 70%);
+    --border: hsl(0 0% 60%);
+    --text: hsl(0 0% 100%);
+  }
+}
+
+/* Reduced motion support for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .card-hover {
+    @apply hover:shadow-md hover:translate-y-0;
+  }
+}
+
+/* Custom selection colors */
+::selection {
+  background-color: hsl(272 40% 55% / 0.2);
+  color: hsl(213 31% 16%);
+}
+
+::-moz-selection {
+  background-color: hsl(272 40% 55% / 0.2);
+  color: hsl(213 31% 16%);
+}
+
+/* Loading states */
+.loading-skeleton {
+  background: linear-gradient(
+    90deg,
+    hsl(210 11% 96%) 25%,
+    hsl(210 11% 92%) 50%,
+    hsl(210 11% 96%) 75%
+  );
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Toast notifications positioning */
+.toast-viewport {
+  position: fixed;
+  top: 0;
+  z-index: 9999;
+  display: flex;
+  max-height: 100vh;
+  width: 390px;
+  list-style: none;
+  outline: none;
+  pointer-events: none;
+}
+
+/* Enhanced focus indicators for better accessibility */
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2;
+}
+
+/* Smooth transitions for all interactive elements */
+.smooth-transition {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Glass morphism effects for modern UI */
+.glass-card {
+  background: hsl(0 0% 100% / 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid hsl(0 0% 100% / 0.2);
+}
+
+.glass-card.dark {
+  background: hsl(213 31% 16% / 0.8);
+  border: 1px solid hsl(213 31% 25% / 0.3);
+}
+
+/* Improved table styles for data presentation */
+.data-table {
+  @apply w-full border-collapse;
+}
+
+.data-table th {
+  @apply bg-surface text-left py-3 px-4 font-semibold text-gray-600 text-sm border-b border-gray-200;
+}
+
+.data-table td {
+  @apply py-4 px-4 border-b border-gray-100;
+}
+
+.data-table tr:hover {
+  @apply bg-surface;
+}
+
+/* Progress indicators */
+.progress-bar {
+  @apply w-full bg-gray-200 rounded-full h-2 overflow-hidden;
+}
+
+.progress-fill {
+  @apply h-full bg-primary rounded-full transition-all duration-500 ease-out;
+}
+
+/* Enhanced button states */
+.btn-loading {
+  @apply relative overflow-hidden;
+}
+
+.btn-loading::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    hsl(0 0% 100% / 0.2),
+    transparent
+  );
+  animation: loading-shimmer 2s infinite;
+}
+
+@keyframes loading-shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}

@@ -1,0 +1,535 @@
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión Preescolar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    primary: '#8B5FBF',
+                    secondary: '#5FB3D4',
+                    accent: '#F4A261',
+                    success: '#A8E6A3',
+                    warning: '#FFD93D',
+                    surface: '#F8F9FA',
+                    text: '#2D3748'
+                },
+                fontFamily: {
+                    inter: ['Inter', 'sans-serif']
+                }
+            }
+        }
+    };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-50 font-inter">
+    <!-- @COMPONENT: MainLayout -->
+    <div class="min-h-screen flex">
+        <!-- @COMPONENT: Sidebar -->
+        <aside class="w-64 bg-white shadow-sm border-r border-gray-200 flex flex-col">
+            <!-- Logo Section -->
+            <div class="p-6 border-b border-gray-100">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                        <i class="fas fa-graduation-cap text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-semibold text-text">Preescolar</h1>
+                        <p class="text-sm text-gray-500">Sistema de Gestión</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Profile -->
+            <div class="p-4 border-b border-gray-100 bg-surface">
+                <div class="flex items-center space-x-3">
+                    <!-- Generic profile image placeholder -->
+                    <img src="https://pixabay.com/get/g4c7635276895566c25dd50e798f2a92a42c1d5c537c23ec187ffaaefe71379721823c27392c14d1ae667fd338ab7199ae464c703a09ed2032380e47a1c43dcf5_1280.jpg" alt="Foto de perfil de usuario" class="w-10 h-10 rounded-full object-cover" data-mock="true">
+                    <div>
+                        <p class="font-medium text-sm text-text" data-bind="user.name">María González</p>
+                        <p class="text-xs text-gray-500" data-bind="user.role">Administrador</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Menu -->
+            <nav class="flex-1 p-4">
+                <ul class="space-y-2">
+                    <li>
+                        <a href="#" class="flex items-center space-x-3 p-3 rounded-lg bg-primary text-white" data-event="click:navigateDashboard">
+                            <i class="fas fa-home"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center space-x-3 p-3 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors" data-event="click:navigateStudents">
+                            <i class="fas fa-child"></i>
+                            <span>Estudiantes</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center space-x-3 p-3 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors" data-event="click:navigateTeachers">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                            <span>Docentes</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center space-x-3 p-3 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors" data-event="click:navigateParents">
+                            <i class="fas fa-users"></i>
+                            <span>Representantes</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center space-x-3 p-3 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors" data-event="click:navigateAcademics">
+                            <i class="fas fa-book-open"></i>
+                            <span>Académico</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center space-x-3 p-3 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors" data-event="click:navigateReports">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Reportes</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center space-x-3 p-3 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors" data-event="click:navigateMessages">
+                            <i class="fas fa-comments"></i>
+                            <span>Mensajes</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center space-x-3 p-3 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors" data-event="click:navigateSettings">
+                            <i class="fas fa-cog"></i>
+                            <span>Configuración</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Logout -->
+            <div class="p-4 border-t border-gray-100">
+                <button class="flex items-center space-x-3 p-3 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors w-full" data-event="click:logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Cerrar Sesión</span>
+                </button>
+            </div>
+        </aside>
+        <!-- @END_COMPONENT: Sidebar -->
+
+        <!-- @COMPONENT: MainContent -->
+        <main class="flex-1 overflow-auto">
+            <!-- @COMPONENT: TopBar -->
+            <header class="bg-white border-b border-gray-200 px-8 py-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-2xl font-semibold text-text">Dashboard Principal</h2>
+                        <p class="text-gray-500">Bienvenido al sistema de gestión preescolar</p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <!-- Notifications -->
+                        <button class="relative p-2 text-gray-600 hover:text-primary transition-colors" data-event="click:showNotifications">
+                            <i class="fas fa-bell text-lg"></i>
+                            <span class="absolute -top-1 -right-1 w-3 h-3 bg-accent rounded-full" data-bind="notifications.unread"></span>
+                        </button>
+                        
+                        <!-- Quick Actions -->
+                        <button class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors" data-event="click:quickAddStudent">
+                            <i class="fas fa-plus mr-2"></i>
+                            Nuevo Estudiante
+                        </button>
+                    </div>
+                </div>
+            </header>
+            <!-- @END_COMPONENT: TopBar -->
+
+            <!-- @COMPONENT: DashboardContent -->
+            <div class="p-8">
+                <!-- @COMPONENT: StatsCards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm font-medium">Total Estudiantes</p>
+                                <p class="text-3xl font-bold text-text mt-2" data-bind="stats.totalStudents">142</p>
+                                <p class="text-success text-sm mt-2">
+                                    <i class="fas fa-arrow-up"></i>
+                                    +12% vs mes anterior
+                                </p>
+                            </div>
+                            <div class="w-12 h-12 bg-primary bg-opacity-20 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-child text-primary text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm font-medium">Docentes Activos</p>
+                                <p class="text-3xl font-bold text-text mt-2" data-bind="stats.activeTeachers">24</p>
+                                <p class="text-success text-sm mt-2">
+                                    <i class="fas fa-check-circle"></i>
+                                    100% asistencia hoy
+                                </p>
+                            </div>
+                            <div class="w-12 h-12 bg-secondary bg-opacity-20 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-chalkboard-teacher text-secondary text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm font-medium">Mensajes Pendientes</p>
+                                <p class="text-3xl font-bold text-text mt-2" data-bind="stats.pendingMessages">8</p>
+                                <p class="text-warning text-sm mt-2">
+                                    <i class="fas fa-clock"></i>
+                                    Requieren respuesta
+                                </p>
+                            </div>
+                            <div class="w-12 h-12 bg-accent bg-opacity-20 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-envelope text-accent text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm font-medium">Evaluaciones Hoy</p>
+                                <p class="text-3xl font-bold text-text mt-2" data-bind="stats.todayEvaluations">15</p>
+                                <p class="text-secondary text-sm mt-2">
+                                    <i class="fas fa-calendar-check"></i>
+                                    Programadas
+                                </p>
+                            </div>
+                            <div class="w-12 h-12 bg-success bg-opacity-20 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-clipboard-check text-success text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: StatsCards -->
+
+                <!-- @COMPONENT: ContentGrid -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- @COMPONENT: RecentActivities -->
+                    <div class="lg:col-span-2">
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-100">
+                            <div class="p-6 border-b border-gray-100">
+                                <div class="flex items-center justify-between">
+                                    <h3 class="text-lg font-semibold text-text">Actividades Recientes</h3>
+                                    <button class="text-primary hover:text-purple-700 text-sm font-medium" data-event="click:viewAllActivities">
+                                        Ver todas
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <!-- @MAP: recentActivities.map(activity => ( -->
+                                <div class="flex items-start space-x-4 py-4 border-b border-gray-50 last:border-0" data-mock="true">
+                                    <div class="w-10 h-10 bg-primary bg-opacity-20 rounded-full flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-user-plus text-primary"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="text-text font-medium">Nuevo estudiante registrado</p>
+                                        <p class="text-gray-500 text-sm">Ana Sofía Rodríguez se inscribió en Maternal B</p>
+                                        <p class="text-gray-400 text-xs mt-1">Hace 2 horas</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start space-x-4 py-4 border-b border-gray-50 last:border-0" data-mock="true">
+                                    <div class="w-10 h-10 bg-secondary bg-opacity-20 rounded-full flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-clipboard-check text-secondary"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="text-text font-medium">Evaluación completada</p>
+                                        <p class="text-gray-500 text-sm">Maestra Carmen completó evaluaciones de motricidad</p>
+                                        <p class="text-gray-400 text-xs mt-1">Hace 4 horas</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start space-x-4 py-4 border-b border-gray-50 last:border-0" data-mock="true">
+                                    <div class="w-10 h-10 bg-accent bg-opacity-20 rounded-full flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-comment text-accent"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="text-text font-medium">Mensaje de representante</p>
+                                        <p class="text-gray-500 text-sm">Sra. Pérez consulta sobre actividades extracurriculares</p>
+                                        <p class="text-gray-400 text-xs mt-1">Hace 6 horas</p>
+                                    </div>
+                                </div>
+                                <!-- @END_MAP )) -->
+                            </div>
+                        </div>
+                    </div>
+                    <!-- @END_COMPONENT: RecentActivities -->
+
+                    <!-- @COMPONENT: QuickActions -->
+                    <div class="space-y-6">
+                        <!-- Quick Actions Card -->
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-100">
+                            <div class="p-6 border-b border-gray-100">
+                                <h3 class="text-lg font-semibold text-text">Acciones Rápidas</h3>
+                            </div>
+                            <div class="p-6 space-y-3">
+                                <button class="w-full flex items-center justify-between p-4 bg-surface hover:bg-gray-100 rounded-lg transition-colors" data-event="click:addStudent">
+                                    <div class="flex items-center space-x-3">
+                                        <i class="fas fa-child text-primary"></i>
+                                        <span class="font-medium text-text">Registrar Estudiante</span>
+                                    </div>
+                                    <i class="fas fa-arrow-right text-gray-400"></i>
+                                </button>
+
+                                <button class="w-full flex items-center justify-between p-4 bg-surface hover:bg-gray-100 rounded-lg transition-colors" data-event="click:addEvaluation">
+                                    <div class="flex items-center space-x-3">
+                                        <i class="fas fa-clipboard-check text-secondary"></i>
+                                        <span class="font-medium text-text">Nueva Evaluación</span>
+                                    </div>
+                                    <i class="fas fa-arrow-right text-gray-400"></i>
+                                </button>
+
+                                <button class="w-full flex items-center justify-between p-4 bg-surface hover:bg-gray-100 rounded-lg transition-colors" data-event="click:generateReport">
+                                    <div class="flex items-center space-x-3">
+                                        <i class="fas fa-file-pdf text-accent"></i>
+                                        <span class="font-medium text-text">Generar Reporte</span>
+                                    </div>
+                                    <i class="fas fa-arrow-right text-gray-400"></i>
+                                </button>
+
+                                <button class="w-full flex items-center justify-between p-4 bg-surface hover:bg-gray-100 rounded-lg transition-colors" data-event="click:sendMessage">
+                                    <div class="flex items-center space-x-3">
+                                        <i class="fas fa-paper-plane text-success"></i>
+                                        <span class="font-medium text-text">Enviar Mensaje</span>
+                                    </div>
+                                    <i class="fas fa-arrow-right text-gray-400"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Upcoming Events Card -->
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-100">
+                            <div class="p-6 border-b border-gray-100">
+                                <h3 class="text-lg font-semibold text-text">Próximos Eventos</h3>
+                            </div>
+                            <div class="p-6 space-y-4">
+                                <!-- @MAP: upcomingEvents.map(event => ( -->
+                                <div class="flex items-center space-x-3" data-mock="true">
+                                    <div class="w-3 h-3 bg-primary rounded-full"></div>
+                                    <div>
+                                        <p class="text-text font-medium text-sm">Reunión de Representantes</p>
+                                        <p class="text-gray-500 text-xs">Mañana 10:00 AM</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center space-x-3" data-mock="true">
+                                    <div class="w-3 h-3 bg-secondary rounded-full"></div>
+                                    <div>
+                                        <p class="text-text font-medium text-sm">Festival de Primavera</p>
+                                        <p class="text-gray-500 text-xs">Viernes 15 Marzo</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center space-x-3" data-mock="true">
+                                    <div class="w-3 h-3 bg-accent rounded-full"></div>
+                                    <div>
+                                        <p class="text-text font-medium text-sm">Evaluaciones Trimestrales</p>
+                                        <p class="text-gray-500 text-xs">20-24 Marzo</p>
+                                    </div>
+                                </div>
+                                <!-- @END_MAP )) -->
+                            </div>
+                        </div>
+                    </div>
+                    <!-- @END_COMPONENT: QuickActions -->
+                </div>
+                <!-- @END_COMPONENT: ContentGrid -->
+
+                <!-- @COMPONENT: StudentOverview -->
+                <div class="mt-8">
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100">
+                        <div class="p-6 border-b border-gray-100">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-lg font-semibold text-text">Estudiantes por Nivel</h3>
+                                <select class="border border-gray-300 rounded-lg px-3 py-2 text-sm" data-event="change:filterByLevel">
+                                    <option>Todos los niveles</option>
+                                    <option>Maternal A</option>
+                                    <option>Maternal B</option>
+                                    <option>Preescolar I</option>
+                                    <option>Preescolar II</option>
+                                    <option>Preescolar III</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="overflow-x-auto">
+                                <table class="w-full">
+                                    <thead>
+                                        <tr class="border-b border-gray-100">
+                                            <th class="text-left py-3 px-4 font-medium text-gray-500 text-sm">Nivel</th>
+                                            <th class="text-left py-3 px-4 font-medium text-gray-500 text-sm">Estudiantes</th>
+                                            <th class="text-left py-3 px-4 font-medium text-gray-500 text-sm">Docente</th>
+                                            <th class="text-left py-3 px-4 font-medium text-gray-500 text-sm">Capacidad</th>
+                                            <th class="text-left py-3 px-4 font-medium text-gray-500 text-sm">Estado</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- @MAP: levelData.map(level => ( -->
+                                        <tr class="border-b border-gray-50" data-mock="true">
+                                            <td class="py-4 px-4">
+                                                <div class="flex items-center space-x-3">
+                                                    <div class="w-8 h-8 bg-primary bg-opacity-20 rounded-lg flex items-center justify-center">
+                                                        <i class="fas fa-baby text-primary text-sm"></i>
+                                                    </div>
+                                                    <span class="font-medium text-text">Maternal A</span>
+                                                </div>
+                                            </td>
+                                            <td class="py-4 px-4 text-text">18/20</td>
+                                            <td class="py-4 px-4 text-text">Prof. María López</td>
+                                            <td class="py-4 px-4">
+                                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                                    <div class="bg-primary h-2 rounded-full" style="width: 90%"></div>
+                                                </div>
+                                            </td>
+                                            <td class="py-4 px-4">
+                                                <span class="px-3 py-1 bg-success bg-opacity-20 text-green-700 rounded-full text-sm">Activo</span>
+                                            </td>
+                                        </tr>
+
+                                        <tr class="border-b border-gray-50" data-mock="true">
+                                            <td class="py-4 px-4">
+                                                <div class="flex items-center space-x-3">
+                                                    <div class="w-8 h-8 bg-secondary bg-opacity-20 rounded-lg flex items-center justify-center">
+                                                        <i class="fas fa-baby text-secondary text-sm"></i>
+                                                    </div>
+                                                    <span class="font-medium text-text">Maternal B</span>
+                                                </div>
+                                            </td>
+                                            <td class="py-4 px-4 text-text">22/25</td>
+                                            <td class="py-4 px-4 text-text">Prof. Carmen Ruiz</td>
+                                            <td class="py-4 px-4">
+                                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                                    <div class="bg-secondary h-2 rounded-full" style="width: 88%"></div>
+                                                </div>
+                                            </td>
+                                            <td class="py-4 px-4">
+                                                <span class="px-3 py-1 bg-success bg-opacity-20 text-green-700 rounded-full text-sm">Activo</span>
+                                            </td>
+                                        </tr>
+
+                                        <tr class="border-b border-gray-50" data-mock="true">
+                                            <td class="py-4 px-4">
+                                                <div class="flex items-center space-x-3">
+                                                    <div class="w-8 h-8 bg-accent bg-opacity-20 rounded-lg flex items-center justify-center">
+                                                        <i class="fas fa-child text-accent text-sm"></i>
+                                                    </div>
+                                                    <span class="font-medium text-text">Preescolar I</span>
+                                                </div>
+                                            </td>
+                                            <td class="py-4 px-4 text-text">28/30</td>
+                                            <td class="py-4 px-4 text-text">Prof. Ana García</td>
+                                            <td class="py-4 px-4">
+                                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                                    <div class="bg-accent h-2 rounded-full" style="width: 93%"></div>
+                                                </div>
+                                            </td>
+                                            <td class="py-4 px-4">
+                                                <span class="px-3 py-1 bg-success bg-opacity-20 text-green-700 rounded-full text-sm">Activo</span>
+                                            </td>
+                                        </tr>
+                                        <!-- @END_MAP )) -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: StudentOverview -->
+            </div>
+            <!-- @END_COMPONENT: DashboardContent -->
+        </main>
+        <!-- @END_COMPONENT: MainContent -->
+    </div>
+    <!-- @END_COMPONENT: MainLayout -->
+
+    <!-- @COMPONENT: NotificationModal (Hidden by default) -->
+    <div id="notificationModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden" data-implementation="Toggle visibility based on notification state">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-xl shadow-xl max-w-md w-full p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-text">Notificaciones</h3>
+                    <button class="text-gray-400 hover:text-gray-600" data-event="click:closeNotifications">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="space-y-3">
+                    <!-- @MAP: notifications.map(notification => ( -->
+                    <div class="p-3 bg-surface rounded-lg" data-mock="true">
+                        <p class="text-sm font-medium text-text">Nuevo mensaje de representante</p>
+                        <p class="text-xs text-gray-500 mt-1">Hace 15 minutos</p>
+                    </div>
+                    <!-- @END_MAP )) -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: NotificationModal -->
+
+    <script>
+    // TODO: Implement state management, API calls, and business logic
+    (function() {
+        // Navigation handling
+        function handleNavigation(target) {
+            // TODO: Implement SPA navigation or page redirects
+            console.log('Navigate to:', target);
+        }
+
+        // Modal handling
+        function toggleModal(modalId, show) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.toggle('hidden', !show);
+            }
+        }
+
+        // Event listeners for interactive elements
+        document.addEventListener('click', function(e) {
+            const target = e.target.closest('[data-event]');
+            if (!target) return;
+
+            const event = target.getAttribute('data-event');
+            
+            // Handle different events
+            if (event.includes('navigate')) {
+                handleNavigation(event.split(':')[1]);
+            } else if (event === 'click:showNotifications') {
+                toggleModal('notificationModal', true);
+            } else if (event === 'click:closeNotifications') {
+                toggleModal('notificationModal', false);
+            } else if (event === 'click:logout') {
+                // TODO: Implement logout functionality
+                console.log('Logout user');
+            }
+            
+            e.preventDefault();
+        });
+
+        // Auto-close modal when clicking outside
+        document.addEventListener('click', function(e) {
+            if (e.target.id === 'notificationModal') {
+                toggleModal('notificationModal', false);
+            }
+        });
+
+        // TODO: Initialize dashboard data
+        // TODO: Set up real-time updates for notifications
+        // TODO: Implement role-based UI visibility
+    })();
+    </script>
+</body>
+</html>
